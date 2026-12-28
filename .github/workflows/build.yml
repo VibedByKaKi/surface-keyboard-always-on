@@ -3,7 +3,6 @@ name: Build
 on:
   push:
     branches: [main]
-    tags: ['v*']
   pull_request:
 
 permissions:
@@ -37,11 +36,12 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+    concurrency: release-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -52,4 +52,8 @@ jobs:
           mv surface-keyboard-always-on-windows-x86_64/surface-keyboard-always-on.exe ./surface-keyboard-always-on-windows-x86_64.exe
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" artifacts/surface-keyboard-always-on-* --repo "$GITHUB_REPOSITORY" --generate-notes
+        run: |
+          gh release delete latest --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
+          gh release create latest artifacts/surface-keyboard-always-on-* --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --prerelease --title "Latest build" \
+            --notes "Rolling prerelease built from $GITHUB_SHA."
