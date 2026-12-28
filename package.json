@@ -1,0 +1,20 @@
+{
+  "name": "surface-keyboard-always-on",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "react":          "^18",
+    "@glyx-dev/react":   "^0.2.2",
+    "@glyx-dev/router":  "^0.2.2",
+    "@glyx-dev/design":  "^0.2.2"
+  },
+  "devDependencies": {
+    "@glyx-dev/config": "^0.2.2",
+    "typescript":   "^5",
+    "@types/react": "^18"
+  },
+  "scripts": {
+    "check": "glyx check",
+    "test": "bun test"
+  }
+}

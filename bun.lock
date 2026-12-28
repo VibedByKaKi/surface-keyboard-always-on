@@ -1,0 +1,49 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "surface-backlight-pit",
+      "dependencies": {
+        "@glyx-dev/design": "^0.2.2",
+        "@glyx-dev/react": "^0.2.2",
+        "@glyx-dev/router": "^0.2.2",
+        "react": "^18",
+      },
+      "devDependencies": {
+        "@glyx-dev/config": "^0.2.2",
+        "@types/react": "^18",
+        "typescript": "^5",
+      },
+    },
+  },
+  "packages": {
+    "@glyx-dev/config": ["@glyx-dev/config@0.2.3", "", {}, "sha512-QEPXLK/AAYOsuo4lrB2i2gn9evCZc7w8rWu+rahMYNfq+ggXhAmFxeFlSLQlXQzH6bJS1Zjs7oTcZEBqZxw9Wg=="],
+
+    "@glyx-dev/design": ["@glyx-dev/design@0.2.3", "", { "dependencies": { "@glyx-dev/icons": "^0.2.3" } }, "sha512-Dm5zLPD5GfFuPMoy4F6HLV6j6FzeZf5+eyLJWtkevRe7JbUyufaVuzHsAZ8tAsPRjJwd1KP+QUJzqVjZH3eWxg=="],
+
+    "@glyx-dev/icons": ["@glyx-dev/icons@0.2.3", "", { "peerDependencies": { "@glyx-dev/react": "^0.2.3", "react": "*" } }, "sha512-Fxa2rX23flml8hgbvbI6eoCeng323p0MRRTL4Lhf2gLDyMUgN+SX0AzfSpXMKqoZF6HRUHF5SwTt7fpEIyjVKg=="],
+
+    "@glyx-dev/react": ["@glyx-dev/react@0.2.3", "", { "peerDependencies": { "react": "^18.2.0", "react-reconciler": "^0.29.0" } }, "sha512-zxitilepnE5lvWX6OM4C2VHIk+GKAC2Qtkw+ELNKJZ812SCBk5aUFdgudzzYwuozJrV5RjRQtPLDGHYCkaM1FQ=="],
+
+    "@glyx-dev/router": ["@glyx-dev/router@0.2.3", "", { "peerDependencies": { "react": "^18.2.0" } }, "sha512-aJTmo/Q50W4A28czCpCl3m+rWQBalsxoP270yXXwfxJff83w68cDVzlPNjtbcjs98r65U5NFs3fegKyS8MiNeA=="],
+
+    "@types/prop-types": ["@types/prop-types@15.7.15", "", {}, "sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw=="],
+
+    "@types/react": ["@types/react@18.3.33", "", { "dependencies": { "@types/prop-types": "*", "csstype": "^3.2.2" } }, "sha512-+Ytb0uX6HEePdv//VP1wwFa2HmJQRJ3avEI6afVUcnpgBDPw25+7nFJMov3sVDqBigSPz+RaPRNrAqYKeAFXDw=="],
+
+    "csstype": ["csstype@3.2.4", "", {}, "sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ=="],
+
+    "js-tokens": ["js-tokens@4.0.0", "", {}, "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ=="],
+
+    "loose-envify": ["loose-envify@1.4.0", "", { "dependencies": { "js-tokens": "^3.0.0 || ^4.0.0" }, "bin": { "loose-envify": "cli.js" } }, "sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q=="],
+
+    "react": ["react@18.3.1", "", { "dependencies": { "loose-envify": "^1.1.0" } }, "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ=="],
+
+    "react-reconciler": ["react-reconciler@0.29.2", "", { "dependencies": { "loose-envify": "^1.1.0", "scheduler": "^0.23.2" }, "peerDependencies": { "react": "^18.3.1" } }, "sha512-zZQqIiYgDCTP/f1N/mAR10nJGrPD2ZR+jDSEsKWJHYC7Cm2wodlwbR3upZRdC3cjIjSlTLNVyO7Iu0Yy7t2AYg=="],
+
+    "scheduler": ["scheduler@0.23.2", "", { "dependencies": { "loose-envify": "^1.1.0" } }, "sha512-UOShsPwz7NrMUqhR6t0hWjFduvOzbtv7toDH1/hIrfRNIDBnnBWd0CwJTGvTpngVlmwGCdP9/Zl/tVrDqcuYzQ=="],
+
+    "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+  }
+}

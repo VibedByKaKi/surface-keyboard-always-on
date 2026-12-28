@@ -1,0 +1,2 @@
+# Lets the logged-in user send the backlight keep-alive HID feature report to the Surface Type Cover (045e:09c0).
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="045e", ATTRS{idProduct}=="09c0", TAG+="uaccess"
