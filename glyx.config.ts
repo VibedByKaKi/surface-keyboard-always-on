@@ -14,6 +14,7 @@ export default defineConfig({
     width:       620,
     height:      840,
     startupMode: 'windowed',
+    units:       'logical', // scale with the display (HiDPI)
   },
   capabilities: {
     fs:        { read: ['data', 'data/**'], write: ['data', 'data/**'] },
