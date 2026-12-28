@@ -4,7 +4,7 @@ import { MODES, THRESHOLDS, PULSE_INTERVAL_MS, defaultSettings, sanitize, select
 import { LANGUAGES, LANGUAGE_CODES, t } from './i18n';
 import { runHelper, supported, platform } from './platform';
 
-const SETTINGS_PATH = 'data/settings.json';
+const SETTINGS_PATH = './settings.json'; // a bare filename has an empty parent, which Glyx cannot canonicalize for writes
 const TEST_MS = 60000;
 
 const PALETTE = {
@@ -52,7 +52,7 @@ function App() {
     const next = { ...live.current.s, ...patch };
     setS(next);
     sched.current.nextPulse = 0; sched.current.previousMode = Number.MIN_SAFE_INTEGER;
-    (async () => { try { await fs.mkdirp('data'); await fs.writeJSON(SETTINGS_PATH, next); } catch (e: any) { setStatus(String(e?.message ?? e)); } })();
+    (async () => { try { await fs.writeJSON(SETTINGS_PATH, next); } catch (e: any) { setStatus(String(e?.message ?? e)); } })();
   };
 
   // system watchers

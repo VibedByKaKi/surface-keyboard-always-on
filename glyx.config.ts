@@ -17,7 +17,7 @@ export default defineConfig({
     units:       'logical', // scale with the display (HiDPI)
   },
   capabilities: {
-    fs:        { read: ['data', 'data/**'], write: ['data', 'data/**'] },
+    fs:        { read: ['settings.json'], write: ['settings.json'] },
     // python3 on Linux, powershell on Windows: inline helpers send the HID feature report (see src/platform.ts)
     shellExec: { allow: ['python3', 'powershell'] },
     tray:      true,

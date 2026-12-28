@@ -31,7 +31,7 @@ Native cross-platform app that keeps the Microsoft Surface Type Cover backlight 
 
 - **No activity switches.** The "mouse and touch also activate the light" option and the pause on lock or display-off are missing, because they need raw OS hooks Glyx doesn't expose. Idle time is system-wide and sleep/resume is detected by a tick gap.
 - **No hide-to-tray.** "Hide" minimizes the window and closing it quits; the tray icon uses the app icon. On Linux the tray is disabled because Glyx 0.2.3 panics creating the tray menu there (`GTK has not been initialized`).
-- **Local settings.** They live in `data/settings.json`, relative to the working directory.
+- **Local settings.** They live in `settings.json`, relative to the working directory (`~/.local/share/surface-keyboard-always-on/` for the DEB and AppImage).
 - **Simpler AC detection.** A battery that is charging or at least 99% full counts as plugged in; no battery also counts as plugged in.
 
 ## Linux setup
