@@ -7,6 +7,8 @@ Native cross-platform app that keeps the Microsoft Surface Type Cover backlight 
 
 [![Get it on GitHub](https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png)](https://github.com/VibedByKaKi/surface-keyboard-always-on/releases)
 
+![Screenshot on Linux](.github/assets/screenshot-linux.png)
+
 ## What this app does
 
 - **Keeps the keyboard light on.** The Type Cover (USB `045e:09c0`) turns its light off after a short timeout, so the app re-sends HID feature report `0x24` (payload `FF 00 FF 01`, 61 bytes) every 15 s, as described in [linux-surface discussion #2080](https://github.com/linux-surface/linux-surface/discussions/2080#discussioncomment-20769474) and [linux-surface/kernel#69](https://github.com/linux-surface/kernel/pull/69).
