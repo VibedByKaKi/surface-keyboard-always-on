@@ -12,7 +12,7 @@ export default defineConfig({
   window: {
     title:       'Surface Keyboard Always On',
     width:       620,
-    height:      760,
+    height:      840,
     startupMode: 'windowed',
   },
   capabilities: {

@@ -19,7 +19,7 @@ low-battery threshold, light test (60 s), find-device probe, tray menu, start at
 
 | | Pulse (keep-alive) | Idle detection (timed modes) |
 |---|---|---|
-| Linux | yes, `python3` + `/dev/hidraw*` (**tested on a Surface Pro 5**) | GNOME (Mutter) or X11 (`xprintidle`); elsewhere only *Always on* works (e.g. KDE/Wayland) |
+| Linux | yes, `python3` + `/dev/hidraw*` (**UI and helpers run-tested on a Surface Pro 5 / KDE Wayland, Glyx 0.2.3**) | GNOME (Mutter) or X11 (`xprintidle`); elsewhere only *Always on* works (e.g. KDE/Wayland) |
 | Windows | yes, inline PowerShell using `hid.dll` (**untested**, translated from the original C#) | `GetLastInputInfo` (untested) |
 | macOS | no, the app starts but reports "Unsupported platform" | no |
 
@@ -29,7 +29,7 @@ small inline helpers via Glyx's `shellExec` capability (`src/platform.ts`).
 ## Differences from the original
 
 - No "mouse and touch also activate the light" / keyboard-only switch, and no pause on lock/display-off (needs raw OS hooks Glyx doesn't expose). Idle time is system-wide and sleep/resume is detected by a tick gap.
-- "Hide" minimizes the window and the tray icon uses the app icon (Glyx has no hide-to-tray or live icon swap yet). Closing the window quits.
+- "Hide" minimizes the window and the tray icon uses the app icon (Glyx has no hide-to-tray or live icon swap yet). Closing the window quits. On Linux the tray is disabled: Glyx 0.2.3 panics creating the tray menu there ("GTK has not been initialized").
 - Settings are stored in `data/settings.json` relative to the working directory.
 - AC detection uses the battery's *charging* flag (no battery = plugged in).
 
@@ -46,7 +46,7 @@ sudo udevadm control --reload && sudo udevadm trigger   # then re-plug / re-logi
 bun install
 bun test        # scheduler/profile tests
 glyx check
-glyx dev        # needs a Glyx runner for your platform (the prebuilt one requires glibc >= 2.43 on Linux)
+glyx dev        # needs Glyx >= 0.2.3 (the 0.2.2 prebuilt Linux runner required glibc 2.43)
 glyx build
 ```
 

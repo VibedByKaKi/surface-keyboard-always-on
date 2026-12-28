@@ -128,8 +128,10 @@ function App() {
     { id: 'sep', label: '', separator: true },
     { id: 'exit', label: T('Exit') },
   ];
+  // Glyx 0.2.3 panics creating the tray menu on Linux ("GTK has not been initialized"), so the tray is skipped there.
+  const trayOk = platform() !== 'linux';
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || !trayOk) return;
     try { trayId.current = tray.create(null, 0, 0, 'SurfaceBacklightPit', trayMenu()); } catch { /* tray unavailable */ }
     const off = tray.onEvent((ev: any) => {
       if (ev.Click || ev.DoubleClick) glyxWindow.setMaximized(false);
