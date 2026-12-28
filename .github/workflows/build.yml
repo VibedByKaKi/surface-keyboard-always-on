@@ -47,13 +47,13 @@ jobs:
         with:
           path: artifacts
       - run: |
-          cd artifacts
-          mv surface-keyboard-always-on-linux-x86_64/surface-keyboard-always-on ./surface-keyboard-always-on-linux-x86_64
-          mv surface-keyboard-always-on-windows-x86_64/surface-keyboard-always-on.exe ./surface-keyboard-always-on-windows-x86_64.exe
+          mkdir out
+          cp artifacts/surface-keyboard-always-on-linux-x86_64/surface-keyboard-always-on out/surface-keyboard-always-on-linux-x86_64
+          cp artifacts/surface-keyboard-always-on-windows-x86_64/surface-keyboard-always-on.exe out/surface-keyboard-always-on-windows-x86_64.exe
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
-          gh release create latest artifacts/surface-keyboard-always-on-* --repo "$GITHUB_REPOSITORY" \
+          gh release create latest out/* --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --prerelease --title "Latest build" \
             --notes "Rolling prerelease built from $GITHUB_SHA."
