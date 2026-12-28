@@ -1,6 +1,9 @@
 [![github.com](https://shields.kaki87.net/badge/github.com-main-blue?style=flat&logo=github)](https://github.com/VibedByKaKi/surface-keyboard-always-on)
 [![stars](https://shields.kaki87.net/github/stars/VibedByKaKi/surface-keyboard-always-on)](https://github.com/VibedByKaKi/surface-keyboard-always-on)
 
+[![git.kaki87.net](https://shields.kaki87.net/badge/git.kaki87.net-mirror-green?style=flat&logo=forgejo)](https://git.kaki87.net/VibedByKaKi/surface-keyboard-always-on)
+[![stars](https://shields.kaki87.net/gitea/stars/VibedByKaKi/surface-keyboard-always-on?gitea_url=https%3A%2F%2Fgit.kaki87.net&logo=forgejo)](https://git.kaki87.net/VibedByKaKi/surface-keyboard-always-on)
+
 # VibedByKaKi/surface-keyboard-always-on
 
 Native cross-platform app that keeps the Microsoft Surface Type Cover backlight on, ported from [Tim-Gurke/SurfaceBacklightPit](https://github.com/Tim-Gurke/SurfaceBacklightPit) to [Glyx](https://github.com/glyx-dev/glyx).
@@ -48,7 +51,7 @@ glyx dev        # needs Glyx >= 0.2.3 (the 0.2.2 prebuilt Linux runner required 
 glyx build
 ```
 
-CI builds the app for Linux and Windows on every push and pull request, and attaches the binaries to a GitHub release when a `v*` tag is pushed.
+CI builds the app for Linux and Windows on every push and pull request. Every push to `main` also replaces the `latest` prerelease, tagged `latest`, with the fresh binaries.
 
 ## License
 
