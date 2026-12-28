@@ -29,6 +29,17 @@ jobs:
       - run: bun add -g glyx-cli@0.2.3
       - run: glyx check
       - run: glyx build
+      - name: Package .deb and AppImage
+        if: runner.os == 'Linux'
+        run: |
+          glyx package linux
+          packaging/build-linux.sh target/glyx/dist/surface-keyboard-always-on-linux "1.0.0+git${GITHUB_SHA::7}" packages
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: surface-keyboard-always-on-linux-packages
+          path: packages/*
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: surface-keyboard-always-on-${{ matrix.name }}
@@ -50,6 +61,7 @@ jobs:
           mkdir out
           cp artifacts/surface-keyboard-always-on-linux-x86_64/surface-keyboard-always-on out/surface-keyboard-always-on-linux-x86_64
           cp artifacts/surface-keyboard-always-on-windows-x86_64/surface-keyboard-always-on.exe out/surface-keyboard-always-on-windows-x86_64.exe
+          cp artifacts/surface-keyboard-always-on-linux-packages/* out/
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
