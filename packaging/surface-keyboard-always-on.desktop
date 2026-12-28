@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Surface Keyboard Always On
+Comment=Keep the Microsoft Surface Type Cover backlight on
+Exec=surface-keyboard-always-on
+Icon=surface-keyboard-always-on
+Categories=Utility;
+Terminal=false
