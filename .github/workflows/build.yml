@@ -32,6 +32,7 @@ jobs:
       - name: Package .deb and AppImage
         if: runner.os == 'Linux'
         run: |
+          sudo apt-get install -y --no-install-recommends desktop-file-utils
           glyx package linux
           packaging/build-linux.sh target/glyx/dist/surface-keyboard-always-on-linux "1.0.0+git${GITHUB_SHA::7}" packages
       - uses: actions/upload-artifact@v4
